@@ -41,6 +41,7 @@ site:
 	flock -n .cache/benchmark.lock bash scripts/resources.sh app npm --prefix web run demo
 	flock -n .cache/benchmark.lock bash scripts/resources.sh app npm --prefix web run build
 	flock -n .cache/benchmark.lock bash scripts/resources.sh app npm --prefix web run site
+	rm -rf site && cp -r results/dealtrace-site site
 site-test:
 	flock -n .cache/benchmark.lock bash scripts/resources.sh app $(PY) scripts/check_design.py
 serve: setup db web
