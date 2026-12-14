@@ -1,0 +1,105 @@
+/* Shared hierarchy: pages, sticky controls (2), menus (3), navigation veil and drawer (4/5), native dialogs.
+   Controls use 10px radii, panels 18px. Actions and compact mode controls have fully rounded ends. */
+:root {
+  color-scheme: light dark;
+  --dt-bg: light-dark(#f6f8f6, #101815);
+  --dt-paper: light-dark(#fefefd, #18221e);
+  --dt-text: light-dark(#101e19, #eff6f1);
+  --dt-mute: light-dark(#52615b, #b3c4ba);
+  --dt-line: light-dark(#dce4df, #32443b);
+  --dt-tint: light-dark(#e3f2e9, #203c31);
+  --dt-soft: light-dark(#f1f6f3, #1f2d26);
+  --dt-accent: light-dark(#046644, #83dbac);
+  --dt-action: light-dark(#07583e, #91e1ba);
+  --dt-hover: light-dark(#03432d, #b2f1d1);
+  --dt-on: light-dark(#fcfefc, #08271c);
+  --dt-shadow: 0 12px 42px light-dark(#133a2310, #06110c33);
+  --dt-ring: light-dark(#148457, #94e9b9);
+  --dt-warning: light-dark(#804512, #ffc88e);
+  --dt-warning-bg: light-dark(#fff1db, #413121);
+  --dt-error: light-dark(#9f3024, #ffa298);
+  --dt-focus: 3px solid var(--dt-ring);
+  --dt-ease: cubic-bezier(0.18, 0.72, 0.25, 1);
+  --dt-ui: "DM Sans Variable", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+.dt-identity,
+.dt-identity .dt-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.dt-identity .dt-mark {
+  font: 750 23px/1 var(--dt-ui);
+  color: var(--dt-text);
+  letter-spacing: -0.055em;
+  gap: 9px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dt-identity .dt-mark:hover {
+  text-decoration: none;
+}
+.dt-identity .dt-mark svg {
+  color: var(--dt-accent);
+  font-size: 30px;
+  transform: rotate(-90deg);
+  flex: none;
+}
+.dt-identity > span {
+  color: var(--dt-mute);
+  border-left: 1px solid var(--dt-line);
+  margin-left: 17px;
+  padding-left: 17px;
+  line-height: 21px;
+  font-weight: 550;
+  font-size: 14px;
+  white-space: nowrap;
+}
+button.dt-theme {
+  border: 1px solid var(--dt-line);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: var(--dt-text);
+  background: var(--dt-paper);
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+button.dt-theme svg {
+  font-size: 18px;
+}
+button.dt-theme:hover {
+  background: var(--dt-tint);
+  color: var(--dt-accent);
+}
+@media (max-width: 640px) {
+  .dt-identity .dt-mark {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .dt-identity .dt-mark svg {
+    font-size: 25px;
+  }
+  .dt-identity > span {
+    font-size: 12px;
+    margin-left: 10px;
+    padding-left: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

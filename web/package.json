@@ -1,0 +1,29 @@
+{
+  "name": "dealtrace-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && NODE_ENV=production node build.mjs",
+    "demo": "tsc --noEmit && node demo.mjs",
+    "portable": "tsc --noEmit && node --test tests/deviceKey.mjs && node portable-test.mjs && node demo.mjs --portable",
+    "dev": "vite",
+    "site": "tsc --noEmit && NODE_ENV=production node build.mjs --site"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

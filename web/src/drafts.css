@@ -1,0 +1,181 @@
+.drafts .chips {
+  margin: 24px 0 5px;
+}
+.draft-inputs,
+.draft-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.drafts label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.drafts label + label {
+  margin-top: 14px;
+}
+.drafts textarea,
+.drafts select {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #c8d5cc;
+  background: var(--dt-soft);
+  border-radius: 7px;
+  color: var(--ink);
+  font: 400 15px/1.5 var(--serif);
+  resize: vertical;
+}
+.drafts select {
+  font: inherit;
+}
+.draft-inputs input {
+  width: 100%;
+  max-width: 100%;
+  margin: 10px 0 0;
+  font-size: 0;
+}
+.draft-inputs input::file-selector-button {
+  cursor: pointer;
+  background: var(--dt-paper);
+  border: 1px solid #bbcfc2;
+  padding: 7px 11px;
+  color: var(--green);
+  border-radius: 6px;
+  font:
+    550 13px "DM Sans Variable",
+    sans-serif;
+}
+.draft-inputs small {
+  margin: 6px 0 0;
+}
+.draft-actions,
+.file-id,
+.dependency-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.draft-actions {
+  margin-top: 14px;
+}
+.draft-actions button:not(.primary),
+.to-review {
+  color: var(--green);
+  font-size: 13px;
+}
+.draft-actions .primary {
+  margin-left: auto;
+}
+.draft-result {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+}
+.draft-result .section-title {
+  flex-wrap: wrap;
+}
+.file-id {
+  font-size: 13px;
+  margin: 6px 0;
+  gap: 7px;
+  color: var(--soft);
+}
+.file-id svg {
+  font-size: 15px;
+}
+.file-id code {
+  font-size: 11px;
+}
+.draft-layout {
+  grid-template-columns: minmax(195px, 27%) minmax(0, 1fr);
+  margin-top: 20px;
+  align-items: start;
+}
+.redline ins {
+  background: var(--dt-tint);
+  color: var(--dt-accent);
+}
+.redline del {
+  background: light-dark(#fceae3, #432523);
+  color: var(--dt-error);
+}
+.dependency-heading {
+  margin-top: 24px;
+  border-block: 1px solid var(--line);
+  padding: 15px 0;
+  gap: 8px;
+}
+.dependency {
+  padding: 16px 0;
+  color: var(--green);
+}
+.dependency + .dependency {
+  border-top: 1px solid var(--line);
+}
+.dependency small {
+  margin-top: 3px;
+}
+.dependency .proof {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  margin: 10px 0 0;
+}
+.proof summary {
+  font-size: 13px;
+  color: var(--ink);
+}
+.proof div {
+  margin-top: 10px;
+}
+.to-review {
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .draft-inputs,
+  .draft-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .draft-layout .review-list {
+    max-height: 200px;
+  }
+}
+.drafts .followup {
+  border: 1px solid var(--line);
+  background: var(--dt-bg);
+  padding: 12px 14px;
+  margin: 12px 0;
+  color: var(--ink);
+  box-shadow: none;
+  border-radius: 7px;
+}
+.followup summary {
+  font-size: 13px;
+  color: var(--green);
+}
+.task-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.task-fields input,
+.task-fields select {
+  padding: 8px;
+  border: 1px solid #c8d5cc;
+  width: 100%;
+  min-width: 0;
+  background: var(--dt-paper);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.drafts .task-fields label {
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
+}

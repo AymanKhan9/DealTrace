@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DealTrace V6 reader study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--foreground,#1a3431)}
+main{max-width:820px;margin:0 auto;--rule:var(--border,#d6dfdc);--quiet:var(--muted-foreground,#536b68);--green:var(--chart-2,#11634f)}
+header,nav,.label,.choose{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+header,.label{justify-content:space-between}
+nav{border-bottom:1px solid var(--rule)}
+button,select{border:0;color:inherit;font:inherit;cursor:pointer;background:none}
+button{color:var(--quiet);padding:7px 0 8px;border-bottom:2px solid transparent}
+button[aria-pressed=true]{color:inherit;font-weight:600;border-color:var(--green)}
+select{max-width:100%;border:1px solid var(--rule);border-radius:5px;background:var(--background,#fff);padding:5px 6px}
+.choose{font-size:13px;margin:11px 0 17px}
+.label{font-weight:600;letter-spacing:-.02em;margin-top:14px;font-size:16px}
+small,#sub,#limits{font:400 12px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--quiet);letter-spacing:0}
+#sub{margin:3px 0 0}
+#bars{display:grid;gap:7px}
+.line{display:grid;align-items:center;grid-template-columns:152px 1fr 62px;gap:6px;font-size:13px;min-height:25px}
+.line strong{text-align:right;font-weight:530;font-variant-numeric:tabular-nums}
+.track{background:var(--secondary,#e9eeec);height:12px}
+.fill,.track{border-radius:3px}
+.fill{height:12px;background:var(--quiet);opacity:.58}
+.line.winner .fill{background:var(--green);opacity:1}
+.line.baseline .fill{background:var(--chart-4,#996126);opacity:1}
+.line.winner,.line.winner strong{font-weight:700}
+#result{border-top:1px solid var(--rule);padding-top:11px;margin-top:13px;font-variant-numeric:tabular-nums;font-size:13px}
+#limits{margin-top:5px}
+@media(max-width:480px){.line{grid-template-columns:115px 1fr 52px;font-size:12px}.choose{gap:6px}nav{font-size:13px}.label{gap:1px;font-size:15px}header{gap:6px}button{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><nav aria-label="Comparison"><button data-mode="reader" aria-pressed="true">Reader comparison</button><button data-mode="retrieval" aria-pressed="false">Retrieval comparison</button></nav>
+<select id="split" aria-label="Evaluation split"><option value="validation">Fresh validation</option><option value="test">Test replay</option></select></header>
+<div class="label"><span id="title"></span><small id="count"></small></div>
+<p id="sub"></p>
+<div class="choose">
+<select id="metric" aria-label="Measure"><option value="macro_f1">Macro F1</option><option value="accuracy">Accuracy</option><option value="unknown">Absent recall</option><option value="contradiction">Contradiction recall</option></select>
+<label for="fixed">using</label><select id="fixed"></select>
+<label for="compare" id="compare-label" hidden>Graph vs</label><select id="compare" hidden></select>
+</div>
+<div id="bars"></div>
+<div role="status"><div id="result"></div><div id="limits"></div></div>
+</main>
+<script type="application/json" id="data6">__DATA6__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($("data6").textContent);
+const readers=["raw","calibrated","linear","reader","combined"], methods=["dense","hybrid","reranked","trained","nearby","shuffled","graph"];
+const pct=x=>(100*x).toFixed(2)+"%",delta=x=>(x>0?"+":"")+(100*x).toFixed(2);
+let mode="reader";
+for(const k of methods.filter(k=>k!=="graph"))$("compare").add(new Option(data.labels[k],k));
+$("compare").value="trained";
+function setMode(which){
+  mode=which;
+  for(const btn of document.querySelectorAll("button"))btn.setAttribute("aria-pressed",String(btn.dataset.mode===which));
+  $("fixed").replaceChildren();
+  for(const k of mode==="reader"?methods:readers)$("fixed").add(new Option(data.labels[k],k));
+  $("fixed").value=mode==="reader"?"graph":data.selected;
+  $("compare").hidden=$("compare-label").hidden=mode==="reader";
+  $("metric").value=mode==="reader"?"macro_f1":"accuracy";
+  update()
+}
+function update(){
+  const r=data[$("split").value],m=$("metric").value,f=$("fixed").value,reading=mode==="reader";
+  const names=reading?readers:methods;
+  const main=reading?"reader":"graph",ref=reading?"linear":$("compare").value;
+  const score=k=>reading?r.arms[f].readers[k]:r.arms[k].readers[f];
+  const target=k=>m==="unknown"?score(k).recall[0]:m==="contradiction"?score(k).recall[2]:score(k)[m];
+  const d=reading?r.ablations[f].head_vs_linear:r.graph_deltas[f][ref];
+  $("count").textContent=r.contracts+" NDAs · "+r.questions.toLocaleString("en-US")+" claims";
+  $("title").textContent=reading?"Same passages, five readers":"Same reader, seven retrievers";
+  $("sub").textContent=r.split==="test"?"Official ContractNLI test split reused after V5. This is a follow-up comparison.":"Unused ContractNLI development contracts after exclusions. Each claim receives three spans.";
+  $("bars").replaceChildren();
+  for(const k of names){
+    const line=document.createElement("div");
+    line.className="line"+(k===main?" winner":k===ref?" baseline":"");
+    line.innerHTML='<span></span><div class="track" aria-hidden="true"><div class="fill"></div></div><strong></strong>';
+    line.firstChild.textContent=data.labels[k];
+    line.querySelector(".fill").style.width=100*target(k)+"%";
+    line.lastChild.textContent=pct(target(k));
+    $("bars").append(line);
+  }
+  const ci=d[m+"_ci"];
+  $("result").textContent=data.labels[main]+" vs "+data.labels[ref]+" · "+delta(target(main)-target(ref))+" points"+(ci?" · 95% interval "+ci.map(delta).join(" to "):"");
+  const note=m==="unknown"?"Fraction of absent claims classified as absent.":m==="contradiction"?"Fraction of contradicted claims correctly recognized.":m==="accuracy"?d.wins+" wins and "+d.losses+" losses on paired claims.":"Intervals resample whole contract groups.";
+  $("limits").textContent=note+" "+(reading?"The primary comparison uses graph passages and macro F1.":["trained","nearby","shuffled"].includes(ref)?"Both retrieval methods use the same supervised text scores.":"Graph retrieval also uses training evidence labels. This comparison includes the effect of supervision.");
+}
+for(const b of document.querySelectorAll("button"))b.onclick=()=>setMode(b.dataset.mode);
+for(const id of ["fixed","metric","split","compare"])$(id).onchange=update;
+setMode("reader");
+</script>
+</body></html>

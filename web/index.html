@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#123b34" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Review NDAs, trace license transfers and check each finding against the exact source in DealTrace."
+    />
+    <script>
+      try {
+        const preference = localStorage.getItem("dealtrace:appearance");
+        if (preference === "light" || preference === "dark")
+          document.documentElement.dataset.theme = preference;
+      } catch {}
+      if (
+        "%MODE%" !== "site" &&
+        /[?&](view|effective|cutoff|baseline)=/.test(location.search)
+      )
+        document.documentElement.dataset.workspace = "";
+    </script>
+    <title>DealTrace | Contract review with linked evidence</title>
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module" src="/src/entry.tsx"></script>
+  </body>
+</html>

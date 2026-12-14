@@ -1,0 +1,589 @@
+.app,
+.v5 {
+  font-family: var(--dt-ui);
+  -webkit-font-smoothing: antialiased;
+}
+:is(.app, .v5) :is(button, a) {
+  transition:
+    background-color 0.22s,
+    color 0.2s,
+    transform 0.24s var(--dt-ease),
+    box-shadow 0.2s;
+}
+:is(.app, .v5) button:not(:disabled):active {
+  transform: scale(0.98);
+}
+:is(.app, .v5) :is(input, textarea)::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.app :is(.paper, .chain, .report, .scenario),
+.v5 .d-card {
+  border-radius: 17px;
+  box-shadow: 0 2px 6px #15281905;
+}
+.app :is(.primary, .quiet),
+.v5 .d-btn {
+  border-radius: 26px;
+  white-space: nowrap;
+  min-height: 40px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  padding-inline: 17px;
+}
+.app .primary,
+.v5 .d-btn.primary {
+  border-color: var(--dt-action);
+  background: var(--dt-action);
+  color: var(--dt-on);
+}
+.app .primary:hover,
+.v5 .d-btn.primary:hover:not(:disabled) {
+  background: var(--dt-hover);
+  color: var(--dt-on);
+  box-shadow: 0 4px 13px #0f372522;
+}
+.app aside {
+  width: 252px;
+  border-right: 1px solid var(--line);
+  padding: 0 15px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.app .brand {
+  padding: 0 8px;
+  min-height: 71px;
+}
+.app .brand .dt-identity a {
+  font-size: 23px;
+}
+.app .matter {
+  margin: 15px 0 0;
+  border-radius: 12px;
+  padding: 13px;
+  gap: 12px;
+  background: var(--dt-soft);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.app .matter svg {
+  color: var(--green);
+}
+.app .matter b {
+  font-weight: 630;
+}
+.app .matter small {
+  font-size: 12px;
+}
+.w-search {
+  justify-content: start;
+  width: 100%;
+  color: var(--soft);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-weight: 480;
+  font-size: 13px;
+  padding: 10px 11px;
+  min-height: 40px;
+}
+.w-search:hover {
+  background: var(--dt-soft);
+}
+.w-search kbd {
+  margin-left: auto;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 4px;
+}
+.w-search kbd svg {
+  vertical-align: middle;
+  font-size: 11px;
+}
+.w-palette {
+  width: min(92vw, 500px);
+  max-height: 78dvh;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0 12px 12px;
+  box-shadow: var(--dt-shadow);
+}
+.w-palette::backdrop {
+  background: #061f1994;
+}
+.w-palette > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.w-palette input {
+  flex: 1;
+  border: none;
+  background: none;
+  min-width: 0;
+  padding: 8px 0;
+}
+.w-palette input:focus {
+  outline: 0;
+}
+.w-palette > div:focus-within {
+  border-color: var(--green);
+}
+.w-palette > button,
+.w-palette p {
+  padding: 12px;
+  border-radius: 10px;
+  justify-content: start;
+  gap: 10px;
+  width: 100%;
+  font-size: 14px;
+}
+.w-palette > button svg:last-child {
+  margin-left: auto;
+}
+.w-palette > button:hover,
+.w-palette > button:focus-visible {
+  color: var(--green);
+  background: var(--pale);
+}
+.app .w-group {
+  margin-top: 21px;
+}
+.app .w-group .eyebrow,
+.app .files .eyebrow {
+  margin: 0 10px 7px;
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--soft);
+}
+.app aside nav button {
+  font-size: 13.5px;
+  font-weight: 540;
+  gap: 11px;
+  border-radius: 10px;
+  padding: 9px 10px;
+  color: var(--ink);
+  margin: 1px 0;
+}
+.app aside nav button::before {
+  display: none;
+}
+.app aside nav button svg {
+  color: var(--soft);
+  font-size: 18px;
+}
+.app aside nav button.active,
+.app aside nav button.active:hover {
+  background: var(--pale);
+  color: var(--green);
+  font-weight: 670;
+}
+.app aside nav button.active svg {
+  color: inherit;
+}
+.app aside nav button:hover {
+  background: var(--dt-soft);
+}
+.app aside .files a {
+  color: var(--soft);
+  padding: 7px 9px;
+}
+.w-launch {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.w-launch .d-launch {
+  margin: 1px 0;
+  font-size: 13px;
+  border: 0;
+  padding: 9px 10px;
+  background: none;
+  color: var(--ink);
+  border-radius: 10px;
+}
+.w-launch .d-launch:hover {
+  background: var(--dt-soft);
+  text-decoration: none;
+}
+.app .db {
+  padding: 16px 8px 0;
+}
+.app .db svg,
+.app .w-tools a svg {
+  color: var(--green);
+}
+.app .db small {
+  font-size: 11px;
+}
+.app main > header {
+  background: var(--paper);
+  height: 71px;
+  font-weight: 500;
+  gap: 10px;
+  padding-inline: clamp(20px, 3.2vw, 60px);
+}
+.w-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+.w-tools .w-nda {
+  margin-right: 9px;
+  white-space: nowrap;
+  color: var(--ink);
+  font-size: 13px;
+  gap: 8px;
+}
+.w-tools .w-nda:hover {
+  color: var(--green);
+  text-decoration: none;
+}
+.app .content {
+  max-width: 1340px;
+  padding: 32px clamp(20px, 3.2vw, 60px) 66px;
+}
+.app h1 {
+  font-size: clamp(34px, 3.1vw, 48px);
+  letter-spacing: -0.054em;
+}
+.app h2 {
+  font-size: clamp(26px, 2.4vw, 36px);
+}
+.app h3,
+.v5 h2 {
+  letter-spacing: -0.033em;
+  font-size: 22px;
+}
+.app .eyebrow,
+.d-kicker {
+  letter-spacing: 0.105em;
+}
+.w-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    linear-gradient(94deg, var(--paper) 38%, transparent 82%),
+    radial-gradient(var(--line) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(21px, 2.5vw, 38px);
+}
+.w-hero .quiet {
+  box-shadow: 0 2px 16px #112c2033;
+}
+.w-hero p {
+  color: var(--ink);
+  max-width: 42ch;
+}
+.app .dates {
+  margin: 22px 0;
+  gap: 13px;
+}
+.app .dates label div {
+  border-radius: 10px;
+}
+.app .chain {
+  background: var(--paper);
+  padding: 26px 30px;
+}
+.app .chain .bar {
+  margin-bottom: 5px;
+}
+.app .chain h2 {
+  font-size: clamp(28px, 2.6vw, 40px);
+  margin: 9px 0 6px;
+}
+.app .chain .timeline {
+  padding: 18px 16px;
+  background: var(--dt-soft);
+  border-radius: 13px;
+}
+.app .timeline button b {
+  font-size: 17px;
+}
+.app .dot {
+  transition:
+    box-shadow 0.24s,
+    transform 0.24s,
+    background-color 0.24s;
+}
+.app .timeline button:hover .dot {
+  transform: scale(1.17);
+}
+.app .chain .badge {
+  padding: 7px 12px;
+}
+.app .section-title {
+  margin-top: 32px;
+}
+.app .papers .paper {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app .paper .source {
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+.app .review-layout .review-list button,
+.app .record-card,
+.app .review-notice,
+.app .network {
+  border-radius: 13px;
+}
+.app .review-list button[aria-pressed="true"] {
+  border-color: var(--green);
+}
+.app .review-list button:hover {
+  transform: translateX(2px);
+}
+.app .review-list {
+  padding-right: 3px;
+  scrollbar-width: thin;
+}
+.app .network {
+  background-size: 18px 18px;
+}
+.app .network .vertex {
+  border-radius: 11px;
+}
+.app .task-line:hover {
+  color: var(--green);
+}
+.app .dates input,
+.app .search input {
+  color: var(--ink);
+}
+.app .w-loading {
+  display: grid;
+  gap: 16px;
+  color: var(--soft);
+}
+.w-loading span {
+  height: 74px;
+  border-radius: 14px;
+  background: var(--line);
+  animation: w-loading 0.9s ease-in-out alternate infinite;
+}
+.w-loading span:nth-child(2) {
+  height: 180px;
+  animation-delay: 0.12s;
+}
+.w-loading span:last-child {
+  height: 120px;
+  animation-delay: 0.22s;
+}
+@keyframes w-loading {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes w-appear {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app
+    .content
+    > :is(
+      .desk,
+      .chain,
+      .w-hero,
+      .heading,
+      .changes,
+      .drafts,
+      .review-layout,
+      .report
+    ),
+  .v5 .d-grid,
+  dialog[open].w-palette {
+    animation: w-appear 0.25s var(--dt-ease);
+  }
+}
+.v5 .d-bar .d-wrap {
+  height: 71px;
+}
+.v5 .d-bar .d-return {
+  font-size: 13px;
+  gap: 8px;
+  font-weight: 550;
+}
+.v5 .d-switch,
+.v5 .d-switch a {
+  border-radius: 26px;
+}
+.v5 .d-switch a[aria-current="true"] {
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0b35211f;
+  color: var(--green);
+}
+.v5 .d-intro {
+  max-width: none;
+  gap: 22px;
+  grid-template-columns: 1.35fr 1fr;
+}
+.v5 .d-intro .d-card:first-child {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+.v5 .d-intro .d-guide {
+  background: var(--paper);
+  padding: 24px 34px 20px;
+  border-radius: 18px;
+  gap: 0;
+  justify-content: start;
+}
+.v5 .d-guide .d-kicker {
+  margin-bottom: 3px;
+}
+.v5 .d-guide-row {
+  padding: 15px 0;
+}
+.v5 .d-intro h2 {
+  font-size: clamp(30px, 3.3vw, 47px);
+  letter-spacing: -0.05em;
+  font-weight: 595;
+}
+.v5 .d-intro .d-card:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.v5 :is(.d-cite, .d-quote, .d-incoming, .d-error, .d-review) {
+  border-radius: 11px;
+}
+.v5 dialog {
+  background: var(--paper);
+  border-radius: 18px;
+}
+@media (min-width: 1001px) {
+  .app main {
+    margin-left: 252px;
+  }
+}
+@media (max-width: 1000px) {
+  .app aside.open {
+    width: min(300px, 90vw);
+  }
+  .app .brand button {
+    width: 36px;
+    height: 36px;
+  }
+  .w-hero {
+    background-position: 63% center;
+  }
+}
+@media (max-width: 860px) {
+  .w-hero {
+    flex-direction: column;
+    background: var(--paper);
+  }
+  .w-hero p {
+    max-width: min(84%, 40ch);
+    font-size: 14px;
+  }
+  .w-tools .w-nda {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .app main > header {
+    height: 64px;
+    gap: 9px;
+    padding-inline: 15px;
+    font-size: 13px;
+  }
+  .app main > header b {
+    line-height: 1.2;
+  }
+  .app .w-tools {
+    gap: 8px;
+  }
+  .app .w-tools .primary {
+    font-size: 12px;
+    padding: 8px 12px;
+    min-height: 36px;
+  }
+  .app .content {
+    padding: 19px 15px 45px;
+  }
+  .app .chain {
+    padding: 19px;
+  }
+  .app .chain .timeline {
+    padding: 12px 15px;
+    margin-top: 18px;
+  }
+  .app .dates {
+    gap: 10px;
+  }
+  .app h1 {
+    font-size: 32px;
+  }
+  .app .w-hero {
+    gap: 14px;
+    padding: 21px;
+  }
+  .app .w-hero h1 {
+    max-width: 14ch;
+  }
+  .app .w-hero .quiet {
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .app .section-title {
+    margin-top: 24px;
+  }
+  .v5 .d-bar .d-wrap {
+    gap: 8px;
+    height: 65px;
+  }
+  .v5 .d-switch a {
+    padding: 6px 9px;
+  }
+  .v5 .d-intro .d-card {
+    padding: 23px;
+  }
+}
+@media (max-width: 390px) {
+  .v5 .d-switch {
+    padding: 1px;
+  }
+  .v5 .d-switch a {
+    padding: 6px;
+    font-size: 11px;
+  }
+  .v5 .d-bar .dt-mark {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .app .w-tools .primary svg {
+    display: none;
+  }
+}

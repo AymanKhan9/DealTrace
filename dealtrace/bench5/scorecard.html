@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealTrace V5 · Benchmark explorer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#202a35);font:14px/1.46 var(--font-sans,system-ui,sans-serif)}
+main{max-width:800px;margin:0 auto;--rule:var(--border,#d6dce4);--accent-bar:var(--chart-2,#037969);--sub:var(--muted-foreground,#556070);--light:var(--secondary,#ecf0f4)}
+h2,p{margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h2{font-size:16px;font-weight:650;letter-spacing:-.02em}
+header span,.label{color:var(--sub);font-size:12px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+button,select{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}
+button{padding:9px 8px 8px;border-bottom:2px solid transparent;color:var(--sub);font-size:13px}
+button[aria-pressed=true]{color:inherit;border-color:var(--accent-bar);font-weight:650}
+select{max-width:100%;font-size:13px;padding:4px 7px;background:var(--background,#fff);border-radius:5px;border:1px solid var(--rule)}
+input{accent-color:var(--accent-bar);cursor:pointer}
+#definition{font-size:13px;color:var(--sub);min-height:39px;margin:3px 0 6px}
+#bars{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:136px 1fr 68px;align-items:center;line-height:22px;font-size:13px}
+.row b{font-variant-numeric:tabular-nums;text-align:right;font-weight:540}
+.row.top,.row.top b{font-weight:700}
+.track,.bar{height:11px;border-radius:3px}
+.track{background:var(--light)}
+.bar{background:var(--muted-foreground,#536e86);opacity:.54}
+.row.top .bar{background:var(--accent-bar);opacity:1}
+.row.control .bar{opacity:1;background:var(--chart-4,#96622e)}
+hr{margin:13px 0 10px;border:0;border-top:1px solid var(--rule)}
+.detail{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0}
+output{font-variant-numeric:tabular-nums;font-weight:650}
+#more{color:var(--sub);font-size:12px;margin:5px 0}
+#summary{font-size:13px;font-variant-numeric:tabular-nums}
+#budget{flex:1;min-width:80px}
+[hidden]{display:none!important}
+@media(max-width:500px){.row{grid-template-columns:109px 1fr 58px;font-size:12px}nav{justify-content:space-between;gap:0}button{font-size:12px;padding:8px 2px}h2{font-size:15px}#definition{min-height:54px}.detail{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Measure">
+<button type="button" data-tab="complete" aria-pressed="true">All evidence</button>
+<button type="button" data-tab="multi" aria-pressed="false">Multi-span</button>
+<button type="button" data-tab="accuracy" aria-pressed="false">Answers</button>
+<button type="button" data-tab="impact" aria-pressed="false">Approvals</button>
+</nav>
+<header><h2 id="heading"></h2><span id="count"></span></header>
+<p id="definition"></p>
+<div id="bars"></div>
+<hr>
+<div class="detail" id="compare"><label for="base">Graph compared with</label><select id="base"></select></div>
+<div class="detail" id="limit" hidden><label for="budget">Approval limit</label><input id="budget" type="range" min="1" max="18" value="4"><output id="value" for="budget"></output></div>
+<div role="status"><p id="summary"></p><p id="more"></p></div>
+</main>
+<script type="application/json" id="data">__BENCH5_DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const names={graph:"V5 graph",nearby:"Proximity",trained:"Trained hybrid",shuffled:"Shuffled",reranked:"Reranked",hybrid:"Hybrid",dense:"Dense",filtered:"Filtered hybrid",sql:"SQL rules"};
+const publicArms=["graph","nearby","shuffled","trained","reranked","hybrid","dense"];
+const workflow=["graph","sql","filtered","reranked","hybrid","dense","shuffled"];
+const defs={
+  complete:["ContractNLI · Complete evidence",data.n.positive,"Share of annotated claims with every required span in the three retrieved spans. Trained hybrid, proximity, shuffled and graph share the same training labels."],
+  multi:["ContractNLI · Multi-span evidence",data.n.multi,"Only claims requiring two or more spans. Claims requiring more than three count as misses for everyone. This is a subset of the evidence test."],
+  accuracy:["ContractNLI · Answer accuracy",data.n.questions,"Same local FLAN-T5-small reader and three spans per claim. All three labels count, including claims absent from the document."],
+  impact:["V5 desk · Complete reopening",data.changes,"Simulated changes across 16 rooms. Move the limit to see how often each method finds every affected approval. SQL uses the same dependencies as V5."]
+};
+const pc=x=>(x*100).toFixed(2)+"%";
+const pts=x=>(x>0?"+":"")+(x*100).toFixed(2);
+let tab="complete";
+for (const a of publicArms.slice(1)) $("base").add(new Option(names[a],a));
+function show(){
+ const [title,n,caption]=defs[tab];
+ const impact=tab==="impact", k=Number($("budget").value), control=$("base").value;
+ $("heading").textContent=title;
+ $("count").textContent=n.toLocaleString("en-US")+(impact?" changes":" claims · "+(data.n.questions/17)+" NDAs");
+ $("definition").textContent=tab==="accuracy"&&data.unknown?.predicted===0
+   ? "Same FLAN-T5-small reader across all methods. It never chose “unknown” even though "+data.unknown.truth+" claims were absent from the contract."
+   :caption;
+ $("limit").hidden=!impact;
+ $("compare").hidden=impact;
+ $("value").textContent=k+" of 18";
+ $("bars").replaceChildren();
+ for(const a of impact?workflow:publicArms){
+   const v=impact?data.curves[a][k-1].changes_exact/n:data.n.arms[a][tab];
+   const line=document.createElement("div");
+   line.className="row"+(a==="graph"?" top":a===(impact?"filtered":control)?" control":"");
+   line.innerHTML='<span></span><div class="track" aria-hidden="true"><div class="bar"></div></div><b></b>';
+   line.firstChild.textContent=names[a];
+   line.lastChild.textContent=pc(v);
+   line.querySelector(".bar").style.width=100*v+"%";
+   $("bars").append(line);
+ }
+ if(impact){
+   const g=data.curves.graph[k-1], b=data.curves.filtered[k-1];
+   $("summary").textContent="Graph found all affected approvals in "+g.changes_exact+" changes using "+g.total_checks+" checks. Filtered hybrid did so in "+b.changes_exact+" using "+b.total_checks+" checks.";
+   $("more").textContent="These are automated checks on fictional records. The common verifier rejects unchanged findings. No staff time was measured.";
+ }else{
+   const d=data.n.comparisons[control][tab];
+   $("summary").textContent=pts(d.delta)+" percentage points · 95% interval "+d.ci95.map(pts).join(" to ")+" · "+d.wins+" wins, "+d.losses+" losses";
+   $("more").textContent="Paired by normalized contract text. "+(d.delta>=.03&&d.ci95[0]>0?"Clears":"Below")+" the preset bar of a three-point gain and a positive lower bound for this comparison.";
+ }
+}
+for(const b of document.querySelectorAll("button")) b.onclick=()=>{
+ tab=b.dataset.tab;
+ for(const item of document.querySelectorAll("button")) item.setAttribute("aria-pressed",String(item===b));
+ show();
+};
+$("base").onchange=show; $("budget").oninput=show; show();
+</script>
+</body>
+</html>

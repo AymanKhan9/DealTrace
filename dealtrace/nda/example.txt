@@ -1,0 +1,16 @@
+BILATERAL NONDISCLOSURE AGREEMENT
+Fictional practice document
+1. Purpose. Birch Point Design and Harbor Street Studios are evaluating a new packaging design.
+2. Confidential information includes nonpublic technical information, prices and marketing plans shared in writing, orally or visually, whether or not marked confidential.
+3. Exclusions. The following are excluded from Confidential Information:
+(a) information already publicly available through no fault of the Receiving Party;
+(b) information independently developed without use of the Confidential Information;
+(c) information lawfully received from a third party without a duty of confidentiality.
+4. The Receiving Party shall use Confidential Information solely to evaluate the proposed design.
+It may disclose Confidential Information only to its employees and professional advisors who need to know it and are bound by confidentiality obligations.
+The Receiving Party shall not reverse engineer or disassemble any prototype supplied by the Disclosing Party.
+5. If required by law or court order to disclose Confidential Information, the Receiving Party shall promptly notify the Disclosing Party in writing to the extent permitted by law.
+6. Return of materials. Upon termination of this agreement the Receiving Party shall promptly return or destroy all Confidential Information, including all copies.
+Notwithstanding Section 6, the Receiving Party may retain a single archival copy solely to comply with applicable law.
+7. No license or other intellectual property right is granted by this Agreement.
+8. The obligations of confidentiality shall survive termination of this Agreement for three years.

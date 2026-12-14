@@ -1,0 +1,211 @@
+.changes,
+.drafts {
+  overflow-wrap: anywhere;
+}
+.compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.compare-pair .paper {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.compare-pair .paper:last-child {
+  background: linear-gradient(112deg, var(--paper), var(--dt-tint));
+  border-color: color-mix(in srgb, var(--dt-accent) 42%, var(--dt-line));
+}
+.compare-pair .paper:first-child .eyebrow {
+  color: var(--soft);
+}
+.compare-route,
+.compare-route span,
+.memo-actions,
+.snapshot-links {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.compare-route {
+  margin-bottom: 20px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.compare-route span:first-child svg {
+  display: none;
+}
+.compare-pair button,
+.impact-list button {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--green);
+}
+.memo-result {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.memo-result p {
+  margin-top: 5px;
+}
+.evidence-table,
+.impact-list {
+  padding-block: 4px;
+}
+.evidence-table > div,
+.impact-list > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  gap: 17px;
+  align-items: start;
+  padding: 18px 0;
+  font-size: 14px;
+}
+.evidence-table > div + div,
+.impact-list > div + div {
+  border-top: 1px solid var(--line);
+}
+.evidence-table a {
+  margin-top: 4px;
+}
+.evidence-table small,
+.impact-list small {
+  margin: 4px 0 0;
+}
+.evidence-table p {
+  color: var(--ink);
+}
+.impact-list > div {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+}
+.impact-list button {
+  margin-top: 0;
+}
+.impact-list p,
+.changes .warning p {
+  margin-top: 6px;
+}
+.saved-note {
+  white-space: pre-wrap;
+  padding-left: 10px;
+  border-left: 2px solid
+    color-mix(in srgb, var(--dt-accent) 42%, var(--dt-line));
+}
+.memo-actions {
+  gap: 12px;
+  margin: 24px 0;
+}
+.memo-actions label {
+  margin-right: auto;
+}
+.print-sources {
+  display: none;
+}
+.snapshot-links {
+  gap: 12px 22px;
+}
+@media (max-width: 740px) {
+  .compare-pair {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .changes .dates .quiet {
+    font-size: 12px;
+  }
+  .evidence-table > div,
+  .impact-list > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+  .evidence-table > div > div:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .impact-list > div > div {
+    grid-column: 1/-1;
+  }
+  .impact-list .review-tag {
+    justify-self: start;
+  }
+  .memo-actions label {
+    width: 100%;
+  }
+}
+@media print {
+  @page {
+    margin: 15mm;
+  }
+  body:has(.changes) {
+    background: var(--dt-paper);
+    font-size: 10pt;
+  }
+  .app:has(.changes) :is(aside, header, .screen, .review-notice, .shade) {
+    display: none !important;
+  }
+  .app:has(.changes) main {
+    margin: 0;
+  }
+  .app:has(.changes) .content {
+    max-width: none;
+    padding: 0;
+  }
+  .changes :is(p, a, .foot, small) {
+    font-size: 9pt;
+    color: var(--dt-text);
+  }
+  .changes .paper {
+    box-shadow: none;
+    padding: 8px 12px;
+  }
+  .changes .compare-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .changes h1 {
+    font-size: 25pt;
+  }
+  .changes h3 {
+    font-size: 15pt;
+  }
+  .changes .section-title {
+    break-after: avoid;
+    margin: 15px 0 7px;
+  }
+  .changes .print-sources {
+    display: block;
+    margin-top: 20px;
+    font-size: 8pt;
+  }
+  .changes .evidence-table > div,
+  .changes .impact-list > div,
+  .changes .warning,
+  .changes .compare-pair {
+    break-inside: avoid;
+    padding-block: 8px;
+  }
+  .changes .impact-list > div {
+    grid-template-columns: 1fr auto;
+  }
+  .changes .impact-list > div > div {
+    grid-column: 1;
+  }
+  .changes .evidence-table > div {
+    grid-template-columns: 110px 1fr auto;
+  }
+  .changes .evidence-table > div > div:nth-child(2) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.heading button {
+  flex: none;
+}

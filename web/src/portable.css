@@ -1,0 +1,111 @@
+.p-account {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(21px, 3vw, 34px);
+  max-height: 90dvh;
+  width: min(92vw, 530px);
+  max-width: none;
+  box-shadow: var(--dt-shadow);
+  margin: auto;
+}
+.p-top,
+.p-actions,
+.p-approve {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.p-top {
+  justify-content: space-between;
+}
+.p-top button {
+  width: 34px;
+  height: 34px;
+  background: var(--dt-soft);
+  border-radius: 50%;
+}
+.p-account h2 {
+  margin: 17px 0 20px;
+  font-size: 29px;
+}
+.p-account p {
+  font-size: 14px;
+  margin: 14px 0;
+}
+.p-account fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.p-fields,
+.p-fields label {
+  display: grid;
+  gap: 15px;
+  font-weight: 585;
+  min-width: 0;
+}
+.p-fields label {
+  gap: 7px;
+}
+.p-fields input {
+  min-width: 0;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  border: 1px solid color-mix(in srgb, var(--soft) 55%, var(--paper));
+  background: var(--dt-bg);
+}
+.p-approve {
+  margin: 18px 0;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.p-approve input {
+  flex: none;
+  margin: 2px 0 0;
+}
+.p-actions {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.p-actions button:not(.n-primary),
+.p-account a {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 630;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.p-account code {
+  font-size: 13px;
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--dt-soft);
+  padding: 15px;
+  border-radius: 10px;
+}
+.p-account p[role="status"],
+.n-app .p-receipt {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 580;
+  padding: 13px 16px;
+  background: var(--pale);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  margin-bottom: 20px;
+}
+.p-account p[role="status"]:empty {
+  display: none;
+}
+.n-start .p-receipt {
+  margin-top: 14px;
+}
+.p-trigger svg {
+  color: var(--green);
+}

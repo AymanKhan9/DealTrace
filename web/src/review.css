@@ -1,0 +1,264 @@
+.review-context,
+.review-context button,
+.review-chain div,
+.review-chain span,
+.review-tag,
+.review-form .check,
+.review-shortcut {
+  display: flex;
+  align-items: center;
+}
+.review-context {
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  margin: 23px 0;
+  padding: 14px 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+.review-context svg {
+  color: var(--green);
+}
+.review-context button,
+.review-shortcut {
+  color: var(--green);
+  gap: 7px;
+  font-size: 13px;
+}
+.review-context button {
+  margin-left: auto;
+}
+.review-shortcut {
+  margin: 16px 0 0;
+}
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 29%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 9px;
+}
+.review-list {
+  display: grid;
+  gap: 7px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.review-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  text-align: left;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--dt-paper);
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.review-list button:hover,
+.review-list button[aria-pressed="true"] {
+  background: var(--pale);
+  border-color: color-mix(in srgb, var(--dt-accent) 42%, var(--dt-line));
+}
+.review-list b {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.review-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  gap: 4px;
+  border-radius: 6px;
+  font-weight: 620;
+  background: var(--dt-soft);
+  color: var(--dt-mute);
+}
+.review-tag.reviewed {
+  background: var(--dt-tint);
+  color: var(--dt-accent);
+}
+.review-tag.investigate,
+.review-gap {
+  color: var(--dt-warning);
+  background: var(--dt-warning-bg);
+}
+.review-tag.recheck {
+  color: var(--dt-error);
+  background: light-dark(#fceae3, #432523);
+}
+.review-tag svg {
+  font-size: 14px;
+}
+.review-detail {
+  overflow-wrap: anywhere;
+}
+.review-detail .bar {
+  flex-wrap: wrap;
+}
+.review-detail .warning {
+  margin: 15px 0;
+}
+.review-detail .warning svg {
+  flex: none;
+}
+.review-detail details {
+  padding: 12px 15px;
+  font-size: 14px;
+  margin-top: 16px;
+  box-shadow: none;
+}
+.review-detail .source {
+  font-size: 15px;
+  max-height: 260px;
+  margin-bottom: 10px;
+}
+.review-detail small {
+  margin: 0;
+}
+.review-detail details small {
+  margin: 12px 0 4px;
+}
+.review-chain,
+.review-gap {
+  margin-top: 17px;
+  padding: 13px 15px;
+  border-radius: 8px;
+}
+.review-chain {
+  background: var(--dt-soft);
+}
+.review-chain div {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.review-chain span {
+  gap: 5px;
+}
+.review-chain svg {
+  font-size: 13px;
+}
+.review-chain p {
+  font-size: 12px;
+  margin-top: 7px;
+}
+.review-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.review-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.review-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.review-form :is(textarea, select, input:not([type="checkbox"])) {
+  border: 1px solid var(--dt-line);
+  background: var(--dt-paper);
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  border-radius: 6px;
+  font:
+    400 14px/1.5 "DM Sans Variable",
+    sans-serif;
+  color: inherit;
+}
+.review-form textarea {
+  resize: vertical;
+}
+.review-form .check {
+  margin: 0;
+}
+.review-form .check input {
+  margin: 0;
+  flex: none;
+  accent-color: var(--green);
+}
+.review-record {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+.review-record p {
+  white-space: pre-wrap;
+}
+.review-notice {
+  font-size: 13px;
+  background: var(--pale);
+  color: var(--green);
+  margin: 0 0 14px;
+  padding: 12px;
+  border-radius: 6px;
+}
+.review-notice[role="alert"] {
+  background: var(--dt-warning-bg);
+  color: var(--dt-warning);
+}
+nav .count {
+  margin-left: auto;
+  font-size: 12px;
+  background: var(--dt-warning-bg);
+  color: var(--dt-warning);
+  border-radius: 12px;
+  padding: 1px 7px;
+}
+@media (max-width: 1160px) {
+  .review-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .review-fields label:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 730px) {
+  .review-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .review-context {
+    gap: 7px 14px;
+  }
+  .review-context button {
+    margin-left: 0;
+  }
+  .review-list {
+    display: flex;
+    max-height: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .review-list button {
+    min-width: 210px;
+    scroll-snap-align: start;
+  }
+  .review-detail .bar {
+    gap: 10px;
+  }
+  .review-form .bar button {
+    width: 100%;
+  }
+  .review-fields {
+    grid-template-columns: 1fr;
+  }
+}
+.ship-store summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ship-store code {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .ship-store {
+    display: none;
+  }
+}

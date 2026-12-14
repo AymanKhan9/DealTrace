@@ -1,0 +1,17 @@
+[project]
+name = "dealtrace"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+ "selfgraph @ git+https://github.com/hydra-db/selfgraph.git@5ef6006494505da80d56cfa2fbdab060a98d3efb",
+ "fastapi",
+ "uvicorn",
+ "httpx",
+ "numpy",
+ "onnxruntime",
+ "tokenizers",
+ "rank-bm25",
+ "scikit-learn>=1.10.0",
+]
+[dependency-groups]
+dev = ["pytest", "ruff", "playwright"]
