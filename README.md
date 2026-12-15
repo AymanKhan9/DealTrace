@@ -6,6 +6,14 @@ DealTrace connects clauses in legal contracts so deal teams can find exceptions,
 
 The live app runs in your browser without an account. [Run the full workspace locally](#run) to explore the CytoDyn license, track transfers and review changes to prior decisions.
 
+## Reproduce the hackathon results
+
+Run `make eval` from a fresh clone on Linux with Docker, user systemd, uv, Git, GNU Make, flock, curl and OpenSSL. No API keys are required. The first run downloads the pinned models and [Stanford ContractNLI](https://stanfordnlp.github.io/contract-nli/) release, starts a local HydraDB node, builds SelfGraph links and evaluates all 2,091 test claims. Budget about 75–100 minutes on a laptop CPU, plus downloads. This estimate comes from stage logs. Subsequent runs verify and reuse matching checkpoints. Use a clean checkout for fresh latency measurements. See [V6 setup and limitations](V6.md).
+
+[View the measured results and real example](BENCHMARK.md). The command prints a summary and writes `results/v6-submission.md` with accuracy, per-question API charges and latency, the paired graph–vector difference, multi-passage coverage and the evidence path for document 21. The test run reuses the official split previously evaluated for V5. The separate validation set measures the reader change.
+
+The matched **V6 + FLAN** comparison uses the same trained reader and FLAN-T5-small correction for each retriever. The report separately shows raw FLAN and the deployed V6 reader, which omits FLAN. The graph system also uses supervised retrieval. Its difference from vector search includes both training and structure.
+
 ## Homepage and releases
 
 After starting the local server, open the [local homepage](http://127.0.0.1:8731/) and select **Open workspace** to explore the [CytoDyn case](http://127.0.0.1:8731/?view=timeline). Use **Find a tool** or Ctrl/Cmd + K in the desktop sidebar to switch views.
@@ -263,7 +271,7 @@ The all-question run is extractive. The generative run selects the two lowest se
 | `make ui-test` | Desktop and mobile checks against the running app, with Chrome or Playwright Chromium |
 | `make smoke` | One development contract, all 41 categories |
 | `make dev-eval` | First ten training contracts, excluded from fitting |
-| `make eval` | All 102 official CUAD test contracts, 4,182 questions |
+| `make eval VERSION=v1` | All 102 official CUAD test contracts, 4,182 questions |
 | `make replay` | Recompute metrics from the recorded test traces, preserving measured timings |
 | `make verify SPLIT=dev` | Export n-best predictions and compare AUPR and P@80 with the pinned upstream evaluator |
 | `bash scripts/benchmark.sh` | Run the test set with up to two retries on interruption, followed by official score verification |

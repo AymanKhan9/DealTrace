@@ -6,7 +6,7 @@ if [[ ${DEALTRACE_GUARDED:-} != 1 ]]; then
   exec bash scripts/resources.sh run bash scripts/benchmark.sh "$@"
 fi
 for attempt in 1 2 3; do
-  if make eval; then
+  if make eval VERSION=v1; then
     exec make verify
   fi
   if test -f results/test/run.json && grep -q '"finished":' results/test/run.json; then

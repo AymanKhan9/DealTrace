@@ -29,6 +29,7 @@ def sources():
 def traces():
     names = {
         "results/v6-report.md",
+        "results/v6-submission.md",
         "results/v6-scorecard.html",
         "results/v5-integrity.json",
     }

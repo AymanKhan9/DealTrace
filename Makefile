@@ -3,6 +3,7 @@ HEAVY := dev-eval eval replay verify smoke test llm-smoke llm-eval \
           v2-smoke v2-dev v2-eval v2-replay v2-verify v2-overnight v2-llm v2-llm-full \
           v3-pilot v3-smoke v3-dev v3-eval v3-verify v3-replay v3-run v4-dev v4-eval v4-report v4-audit v4-ablate
 # V5 keeps the local demo node available. Its stages take the same exclusive lock.
+VERSION ?= v6
 ifneq ($(filter v5 v6,$(VERSION)),)
 HEAVY := $(filter-out eval,$(HEAVY))
 endif
@@ -48,7 +49,6 @@ serve: setup db web
 	bash scripts/resources.sh app $(PY) -m uvicorn dealtrace.api:app --host 127.0.0.1 --port 8731
 dev-eval: setup db
 	$(PY) -um dealtrace.evaluate
-VERSION ?= v1
 ifeq ($(VERSION),v6)
 eval: v6-eval
 else ifeq ($(VERSION),v5)
@@ -92,7 +92,7 @@ llm-smoke: setup
 	test -f results/smoke/summary.json || $(MAKE) smoke
 	bash scripts/resources.sh generate $(PY) -um dealtrace.generate --split smoke --limit 1
 llm-eval: setup
-	test -f results/test/summary.json || $(MAKE) eval
+	test -f results/test/summary.json || $(MAKE) eval VERSION=v1
 	bash scripts/resources.sh generate $(PY) -um dealtrace.generate --split test
 
 .PHONY: v2-smoke v2-dev v2-eval v2-replay v2-verify v2-overnight v2-llm v2-llm-full

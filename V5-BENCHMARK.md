@@ -12,7 +12,7 @@ Use Linux x86-64, Python 3.12 through uv, GNU Make, Docker, a working user syste
 make eval VERSION=v5
 ```
 
-This command trains, evaluates, checks both studies, and writes the report, scorecard and bundles. In the **standalone benchmark archives**, plain `make eval` selects V5. The full application repository keeps the earlier V1 default. Each completed room and contract is checkpointed. Repeating the command reuses matching checkpoints. For new timings, extract the source-only ZIP into an empty directory. Do not run another DealTrace database on the same ports. Use `make stop` after a standalone run when nothing else uses the local node.
+This command trains, evaluates, checks both studies, and writes the report, scorecard and bundles. In the **standalone benchmark archives**, plain `make eval` selects V5. In the full repository, plain `make eval` selects V6. Use `VERSION=v5` for this study alone. Each completed room and contract is checkpointed. Repeating the command reuses matching checkpoints. For new timings, extract the source-only ZIP into an empty directory. Do not run another DealTrace database on the same ports. Use `make stop` after a standalone run when nothing else uses the local node.
 
 | Command in the project root | Scope |
 |---|---|

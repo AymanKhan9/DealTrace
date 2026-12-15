@@ -145,6 +145,109 @@ def details(lines, result, selected):
         )
 
 
+def submission(test):
+    """Expose matched-reader results and a fixed post-run example without changing inference."""
+    from ..bench5.contract import CHOICES, read
+    from ..bench5.flan import REV
+    from ..bench5.retrieval import K
+    from ..language import MODELS
+
+    name, revision, *_ = MODELS["embed"]
+    total = test["questions"]
+    lines = [
+        "# DealTrace · ContractNLI test replay",
+        "",
+        "Run `make eval` in the repository root to regenerate this file at `results/v6-submission.md`. No API keys are needed.",
+        "",
+        "## [Stanford ContractNLI](https://stanfordnlp.github.io/contract-nli/) · official test split",
+        "",
+        f"{total:,} decisions on {test['contracts']} contracts. All {K} passages come from the same NDA.",
+        "The official test split was used in V5. V6 reuses those retrievals and runs the readers again.",
+        f"Vector search uses Xenova/{name} at `{revision}`. All FLAN comparisons use Xenova/flan-t5-small at `{REV}`.",
+        "",
+        "Dense ranks the official sentence and list-item spans by cosine similarity. The encoder truncates at 384 tokens. There is no sliding window or additional overlap.",
+        "Graph retrieval adds supervised text scores, BM25, a MiniLM cross-encoder, proximity and typed relationships. SelfGraph extracts the relationships. HydraDB stores and returns them for ranking.",
+        "The same top three passages per method are ordered by source position for its reader. FLAN retains the first 300 and last 84 tokens of oversized prompts.",
+        "",
+        "## Matched comparisons",
+        "",
+        "V6 + FLAN combines a supervised classifier with FLAN label scores. Raw FLAN uses the highest scoring label alone. The product uses the V6 evidence reader without FLAN.",
+        "",
+        "| Reader | Retrieval | Correct | Accuracy | Mean ms | p95 ms | API USD per question |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for reader in ("combined", "raw", "reader"):
+        for arm in (
+            "dense",
+            "hybrid",
+            "reranked",
+            "trained",
+            "nearby",
+            "shuffled",
+            "graph",
+        ):
+            r = test["arms"][arm]["readers"][reader]
+            lines.append(
+                f"| {NAMES[reader]} | {NAMES[arm]} | {r['correct']:,} | {r['accuracy']:.2%} "
+                f"| {r['mean_ms']:.1f} | {r['p95_ms']:.1f} | {r['api_usd']:.2f} |"
+            )
+    diff = test["graph_deltas"]["combined"]["dense"]
+    lo, hi = diff["accuracy_ci"]
+    lines += [
+        "",
+        (
+            f"V6 + FLAN graph minus dense is {diff['accuracy'] * 100:+.2f} percentage points "
+            f"(paired 95% interval {lo * 100:+.2f} to {hi * 100:+.2f}, {diff['wins']} wins, {diff['losses']} losses)."
+        ),
+        "Training contributes to the difference from dense search. Trained hybrid, proximity and shuffled links are the matched structure controls.",
+        "Mean times include retrieval and amortized inference. They exclude setup and indexing. Local compute is excluded from API charges.",
+        "",
+        f"## Complete evidence within {K} passages on {test['multi']} multi-passage claims",
+    ]
+    for arm in ("dense", "trained", "graph"):
+        lines.append(f"- {NAMES[arm]} {test['arms'][arm]['multi_complete']:.2%}")
+
+    # Fixed illustrative case identified after scoring. Never select by the new run's outcome.
+    questions, docs, labels = read("test")
+    i = next(i for i, doc in enumerate(docs) if doc.id == 21)
+    doc, j = docs[i], 3
+    data = load(folder("test") / "answers" / f"{doc.id}.json")
+    trials = data["trials"][j]
+    gold, support = labels[i][j]
+    lines += [
+        "",
+        f"## Example · document {doc.id}, hypothesis {j + 1} in sorted label order",
+        "",
+        "> " + questions[j],
+        "",
+        f"Gold {CHOICES[gold]} · zero-based supporting spans {support}",
+        "",
+    ]
+    for arm in ("dense", "graph", "trained"):
+        trial = trials[arm]
+        answers = []
+        for reader in ("combined", "raw", "reader"):
+            p = trial["prob"][reader]
+            answers.append(f"{NAMES[reader]} = {CHOICES[p.index(max(p))]}")
+        lines.append(f"- {NAMES[arm]} {trial['hits']} · " + " · ".join(answers))
+    hits = trials["graph"]["hits"]
+    lines += ["", "Stored relationships within the graph selection", ""]
+    for a, kind, b in data["graph"]:
+        if a in hits and b in hits:
+            lines.append(f"- {a} → {kind} → {b}")
+    lines += ["", "Source excerpts from the annotated support (character offsets)", ""]
+    spans = doc.spans
+    for k in support:
+        lines.append(f"- {k} {doc.bounds[k]} · {spans[k].strip()}")
+    lines += [
+        "",
+        "Paths describe the selected evidence. This example cannot isolate the contribution of a single edge.",
+    ]
+    report = "\n".join(lines) + "\n"
+    (OUT / "v6-submission.md").write_text(report)
+    print(report)
+
+
 def write():
     validation, test = [
         load(folder(k) / "summary.json") for k in ("validation", "test")
@@ -217,6 +320,7 @@ def write():
             ),
         )
     )
+    submission(test)
     print("V6 verified", selected, sha((OUT / "v6-report.md").read_bytes()))
 
 
