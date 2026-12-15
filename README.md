@@ -1,12 +1,14 @@
 # DealTrace
 
-A local diligence workspace for tracing a licensing right and inspecting the clauses that could matter in an acquisition. The first matter covers CytoDyn's US commercialization license for leronlimab in HIV treatment.
+**[Open the live app](https://dealtrace-tau.vercel.app/)** · [Try the NDA demo](https://dealtrace-tau.vercel.app/demo/) · [Review your own NDA](https://dealtrace-tau.vercel.app/browser/)
 
-[90-second walkthrough](DEMO.md) · [Offline fictional NDA demo](results/dealtrace-demo/index.html) · [Static hosting ZIP](results/dealtrace-demo.zip)
+DealTrace connects clauses in legal contracts so deal teams can find exceptions, trace licensing rights and verify findings against the source.
+
+The live app runs in your browser without an account. [Run the full workspace locally](#run) to explore the CytoDyn license, track transfers and review changes to prior decisions.
 
 ## Homepage and releases
 
-Open the [landing page](http://127.0.0.1:8731/) and select a point on the mountain to explore the archival exception in the fictional NDA. **Open workspace** goes to the [live case](http://127.0.0.1:8731/?view=timeline). Use **Find a tool** or Ctrl/Cmd + K in the desktop sidebar to switch views. **Start a review** opens [Personal](http://127.0.0.1:8731/browser/).
+After starting the local server, open the [local homepage](http://127.0.0.1:8731/) and select **Open workspace** to explore the [CytoDyn case](http://127.0.0.1:8731/?view=timeline). Use **Find a tool** or Ctrl/Cmd + K in the desktop sidebar to switch views.
 
 The [public website ZIP](results/dealtrace-site.zip) includes the homepage, the saved example, the in-browser reader and the Personal download. Extract it on a static HTTPS host, preserving the directories. Its links lead to the self-contained tools. The private case server, rights ledger, user documents and credentials are excluded. The live case and local API key settings require the local app. Keep both local services on loopback.
 
@@ -14,7 +16,7 @@ After the V6 artifacts and dependencies are ready, run `make site` to rebuild th
 
 ## Browser edition
 
-[Open the browser reader](http://127.0.0.1:8731/browser/) · [Download for personal use](results/dealtrace-browser/dealtrace-personal.zip) · [Static hosting bundle](results/dealtrace-browser.zip)
+[Open the browser reader](https://dealtrace-tau.vercel.app/browser/) · [Download for personal use](https://dealtrace-tau.vercel.app/browser/dealtrace-personal.zip) · [Static hosting bundle](results/dealtrace-browser.zip)
 
 **Review your own NDA without an account.** Open the standalone [index.html](results/dealtrace-browser/index.html) directly or serve the contents of the browser hosting bundle over HTTPS. Choose a UTF-8 text file with 3–600 passages, up to 180,000 characters and 5 MiB. The weights, clause rules and review tools are embedded. Use a current browser with Web Crypto and DecompressionStream. Review progress lives in memory. Export Evidence JSON before leaving and restore it against the same document and reader. Exports contain source text.
 
